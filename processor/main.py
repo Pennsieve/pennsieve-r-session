@@ -96,7 +96,9 @@ def build_jupyter_cmd(cfg):
         # jupyter-lsp ships transitively with jupyterlab and auto-loads a server
         # extension at boot, but no language servers are installed, so it only
         # adds startup time for zero features. Disable it at launch.
-        '--ServerApp.jpserver_extensions={"jupyter_lsp": False}',
+        # The notebook's code assistant (processor/agent_extension.py): on
+        # only with LLM access (ANTHROPIC_BASE_URL is the step's LLM sidecar).
+        '--ServerApp.jpserver_extensions={"jupyter_lsp": False, "processor.agent_extension": True}',
         # This is the R session image, so the R kernel is the default — a client
         # that starts a kernel without naming one (or hits Jupyter's built-in
         # "python3" default) gets R, not Python.

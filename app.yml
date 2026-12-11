@@ -14,6 +14,9 @@ runtime:
   sessionType: jupyter
   kernel: r
   computeTypes: [standard]
+  # The notebook's code assistant: the step gets the node's LLM sidecar
+  # (ANTHROPIC_BASE_URL), which processor/agent_extension.py talks to.
+  llm: true
 
 inputs:
   - name: files
