@@ -4,3 +4,6 @@
 jupyterlab
 boto3
 requests
+# The notebook's code assistant (processor/agent_extension.py), through the
+# step's LLM sidecar. Server-side only: the user's environment is the kernel's.
+anthropic>=2.8,<3
